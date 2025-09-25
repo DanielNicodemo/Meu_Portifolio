@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Meu portifólio</title>
+</head>
+
+<body>
+    <div class="particulas"></div>
+    <nav class="nav">
+        <ul class="menu">
+            <li>
+                <a href="#inicio" class="menu-link">Inicio</a>
+            </li>
+            <li>
+                <a href="#sobre" class="menu-link">Sobre</a>
+            </li>
+            <li>
+                <a href="#projetos" class="menu-link">Projetos</a>
+            </li>
+            <li>
+                <a href="#contato" class="menu-link">Contato</a>
+            </li>
+        </ul>
+    </nav>
+
+    <main id="inicio" class="cabecalho">
+        <img src="./img/foto.jpeg" alt="Foto" class="foto-perfil">
+        <h1>Daniel Costa</h1>
+        <p class="sub-title">Desenvolvedor FullStack</p>
+    </main>
+    <section id="sobre" class="sobre">
+        <h2 class="sobre-titulo">Sobre Mim</h2>
+        <div class="sobre-caixa">
+            <p class="sobre-paragrafo">
+                Olá sou um desenvolvedor fullstack apaixonado por criar experiencias web únicas e memoráveis.
+                Combino código limpo com design moderno para desenvolver sites que não só funcionam, mas também
+                impressionam
+            </p>
+        </div>
+    </section>
+
+    <section id="projetos" class="projetos">
+        <h2 class="projetos-titulo"> Meus Projetos</h2>
+        <div class="projetos-caixa">
+            <div class="projetos-card">
+
+                <img src="./img/projeto1.png" alt="projetos" class="projetos-imagem">
+                <div class="caixa-textos-projeto">
+                    <h3 class="info-projetos"> Página de Restaurante</h3>
+                    <p class="paragrafo-projetos">Loja virtual moderna com design responsivo</p>
+                </div>
+            </div>
+            <div class="projetos-card">
+
+                <img src="./img/projeto2.png" alt="projetos" class="projetos-imagem">
+                <div class="caixa-textos-projeto">
+                    <h3 class="info-projetos"> API de Clima</h3>
+                    <p class="paragrafo-projetos">Página para visualização do clima das cidades</p>
+                </div>
+            </div>
+        </div>
+
+        </div>
+    </section>
+
+    <section id="contato" class="contatos">
+        <h2 class="contatos-titulo">Entre em Contato</h2>
+        <form class="form-contato" id="formulario" onsubmit="enviarWhats(event)">
+            <div class="grupo-form">
+                <input placeholder="Nome" class="campo-form" id="nome">
+                <div class="grupo-form">
+                    <textarea class="campo-form" placeholder="Digite sua mensagem" rows="4" id="mensagem"></textarea>
+                </div>
+            </div>
+            <button type="submit" class="botao-form">Enviar via WhatsApp</button>
+        </form>
+    </section>
+
+    <script>
+
+        function enviarWhats(event) {
+            event.preventDefault()
+
+            const nome = document.getElementById('nome').value
+            const mensagem = document.getElementById('mensagem').value
+            const telefone = '5514996673300'
+
+            const texto = `Olá! Me chamo ${nome}, ${mensagem} `
+            const msgFormatada = encodeURIComponent(texto)
+            const url = `https://wa.me/${telefone}?text=${msgFormatada}`
+
+            window.open(url, '_blank')
+        }
+    </script>
+
+</body>
+
+</html>
